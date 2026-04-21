@@ -8,6 +8,9 @@ use Psr\Cache\CacheItemPoolInterface;
 use Siganushka\ApiFactory\ResolverExtensionInterface;
 use Siganushka\ApiFactory\Wechat\Configuration;
 use Siganushka\ApiFactory\Wechat\ConfigurationExtension;
+use Siganushka\ApiFactory\Wechat\Draft\AddDraft;
+use Siganushka\ApiFactory\Wechat\Draft\Publish;
+use Siganushka\ApiFactory\Wechat\Material\AddMaterial;
 use Siganushka\ApiFactory\Wechat\Message\SubscribeMessage;
 use Siganushka\ApiFactory\Wechat\Message\TemplateMessage;
 use Siganushka\ApiFactory\Wechat\Miniapp\Qrcode;
@@ -51,6 +54,9 @@ class TokenExtension implements ResolverExtensionInterface
             SubscribeMessage::class,
             TemplateMessage::class,
             Ticket::class,
+            AddDraft::class,
+            Publish::class,
+            AddMaterial::class,
         ];
     }
 }

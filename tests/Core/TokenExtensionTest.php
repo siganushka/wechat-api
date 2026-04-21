@@ -9,6 +9,9 @@ use Siganushka\ApiFactory\Wechat\Core\CallbackIp;
 use Siganushka\ApiFactory\Wechat\Core\ServerIp;
 use Siganushka\ApiFactory\Wechat\Core\Ticket;
 use Siganushka\ApiFactory\Wechat\Core\TokenExtension;
+use Siganushka\ApiFactory\Wechat\Draft\AddDraft;
+use Siganushka\ApiFactory\Wechat\Draft\Publish;
+use Siganushka\ApiFactory\Wechat\Material\AddMaterial;
 use Siganushka\ApiFactory\Wechat\Message\SubscribeMessage;
 use Siganushka\ApiFactory\Wechat\Message\TemplateMessage;
 use Siganushka\ApiFactory\Wechat\Miniapp\Qrcode;
@@ -63,6 +66,9 @@ class TokenExtensionTest extends TestCase
             SubscribeMessage::class,
             TemplateMessage::class,
             Ticket::class,
+            AddDraft::class,
+            Publish::class,
+            AddMaterial::class,
         ], TokenExtension::getExtendedClasses());
     }
 }

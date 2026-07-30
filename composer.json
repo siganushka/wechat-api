@@ -16,9 +16,6 @@
         "siganushka/api-factory": "dev-main",
         "symfony/cache": "^7.4|^8.0"
     },
-    "require-dev": {
-        "symfony/error-handler": "^7.4|^8.0"
-    },
     "autoload": {
         "psr-4": {
             "Siganushka\\ApiFactory\\Wechat\\": "src/"

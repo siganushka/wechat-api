@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Siganushka\ApiFactory\Wechat\OAuth;
 
-use Psr\Cache\CacheItemPoolInterface;
 use Siganushka\ApiFactory\ResolverInterface;
 use Siganushka\ApiFactory\ResolverTrait;
 use Siganushka\ApiFactory\Wechat\ConfigurationExtension;
 use Siganushka\ApiFactory\Wechat\OptionSet;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
@@ -19,7 +19,9 @@ class Client implements ResolverInterface
 {
     use ResolverTrait;
 
-    public function __construct(private readonly ?HttpClientInterface $httpClient = null, private readonly ?CacheItemPoolInterface $cachePool = null)
+    public function __construct(
+        private readonly ?HttpClientInterface $httpClient = null,
+        private readonly ?CacheInterface $cache = null)
     {
     }
 
@@ -44,7 +46,7 @@ class Client implements ResolverInterface
 
     public function getAccessToken(array $options = []): array
     {
-        $accessToken = new AccessToken($this->httpClient, $this->cachePool);
+        $accessToken = new AccessToken($this->httpClient, $this->cache);
 
         if (isset($this->extensions[ConfigurationExtension::class])) {
             $accessToken->extend($this->extensions[ConfigurationExtension::class]);

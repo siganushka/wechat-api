@@ -7,7 +7,6 @@ namespace Siganushka\ApiFactory\Wechat\Tests\Core;
 use PHPUnit\Framework\TestCase;
 use Siganushka\ApiFactory\Exception\ParseResponseException;
 use Siganushka\ApiFactory\Wechat\Core\Token;
-use Symfony\Component\Cache\Adapter\NullAdapter;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
@@ -68,9 +67,7 @@ class TokenTest extends TestCase
         $mockResponse = new MockResponse($body);
         $client = new MockHttpClient($mockResponse);
 
-        $cachePool = new NullAdapter();
-
-        (new Token($client, $cachePool))->send(['appid' => 'foo', 'secret' => 'bar']);
+        (new Token($client))->send(['appid' => 'foo', 'secret' => 'bar']);
     }
 
     public function testAppidMissingOptionsException(): void

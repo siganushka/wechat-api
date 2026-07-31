@@ -7,7 +7,6 @@ namespace Siganushka\ApiFactory\Wechat\Tests\OAuth;
 use PHPUnit\Framework\TestCase;
 use Siganushka\ApiFactory\Exception\ParseResponseException;
 use Siganushka\ApiFactory\Wechat\OAuth\AccessToken;
-use Symfony\Component\Cache\Adapter\NullAdapter;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
@@ -82,9 +81,7 @@ class AccessTokenTest extends TestCase
         $mockResponse = new MockResponse($body);
         $client = new MockHttpClient($mockResponse);
 
-        $cachePool = new NullAdapter();
-
-        (new AccessToken($client, $cachePool))->send(['appid' => 'foo', 'secret' => 'bar', 'code' => 'baz']);
+        (new AccessToken($client))->send(['appid' => 'foo', 'secret' => 'bar', 'code' => 'baz']);
     }
 
     public function testAppidMissingOptionsException(): void

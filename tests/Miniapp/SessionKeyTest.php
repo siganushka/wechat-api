@@ -7,7 +7,6 @@ namespace Siganushka\ApiFactory\Wechat\Tests\Miniapp;
 use PHPUnit\Framework\TestCase;
 use Siganushka\ApiFactory\Exception\ParseResponseException;
 use Siganushka\ApiFactory\Wechat\Miniapp\SessionKey;
-use Symfony\Component\Cache\Adapter\NullAdapter;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
@@ -70,9 +69,7 @@ class SessionKeyTest extends TestCase
         $mockResponse = new MockResponse($body);
         $client = new MockHttpClient($mockResponse);
 
-        $cachePool = new NullAdapter();
-
-        (new SessionKey($client, $cachePool))->send(['appid' => 'foo', 'secret' => 'bar', 'code' => 'baz']);
+        (new SessionKey($client))->send(['appid' => 'foo', 'secret' => 'bar', 'code' => 'baz']);
     }
 
     public function testAppidMissingOptionsException(): void

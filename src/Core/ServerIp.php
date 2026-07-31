@@ -24,7 +24,7 @@ class ServerIp extends AbstractRequest
     }
 
     /**
-     * @see https://developers.weixin.qq.com/doc/offiaccount/Basic_Information/Get_the_WeChat_server_IP_address.html
+     * @see https://developers.weixin.qq.com/doc/service/api/base/api_getapidomainip.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {

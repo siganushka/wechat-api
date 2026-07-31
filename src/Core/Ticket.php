@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace Siganushka\ApiFactory\Wechat\Core;
 
-use Psr\Cache\CacheItemPoolInterface;
 use Siganushka\ApiFactory\AbstractRequest;
 use Siganushka\ApiFactory\RequestOptions;
 use Siganushka\ApiFactory\Response\StaticResponse;
 use Siganushka\ApiFactory\Wechat\OptionSet;
 use Siganushka\ApiFactory\Wechat\ParseResponseTrait;
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
+use Symfony\Component\Cache\Adapter\NullAdapter;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
@@ -22,11 +23,11 @@ class Ticket extends AbstractRequest
 {
     use ParseResponseTrait { responseAsArray as parseResponse; }
 
-    private readonly CacheItemPoolInterface $cachePool;
+    private readonly CacheInterface $cache;
 
-    public function __construct(?HttpClientInterface $httpClient = null, ?CacheItemPoolInterface $cachePool = null)
+    public function __construct(?HttpClientInterface $httpClient = null, ?CacheInterface $cache = null)
     {
-        $this->cachePool = $cachePool ?? new FilesystemAdapter();
+        $this->cache = $cache ?? new NullAdapter();
 
         parent::__construct($httpClient);
     }
@@ -43,7 +44,7 @@ class Ticket extends AbstractRequest
     }
 
     /**
-     * @see https://developers.weixin.qq.com/doc/offiaccount/OA_Web_Apps/JS-SDK.html#54
+     * @see https://developers.weixin.qq.com/doc/service/api/webdev/jssdk/api_getticket.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {
@@ -60,20 +61,15 @@ class Ticket extends AbstractRequest
 
     protected function sendRequest(RequestOptions $request): ResponseInterface
     {
-        $cacheItem = $this->cachePool->getItem((string) $request);
-        if ($cacheItem->isHit()) {
-            if (\is_array($data = $cacheItem->get())) {
-                return StaticResponse::createFromArray($data);
-            }
-        }
+        $callback = function (ItemInterface $item) use ($request): ResponseInterface {
+            $response = parent::sendRequest($request);
+            $parsedResponse = $this->parseResponse($response);
 
-        $response = parent::sendRequest($request);
-        $parsedResponse = $this->parseResponse($response);
+            $item->expiresAfter($parsedResponse['expires_in'] ?? 7200);
 
-        $cacheItem->set($parsedResponse);
-        $cacheItem->expiresAfter($parsedResponse['expires_in'] ?? 7200);
-        $this->cachePool->save($cacheItem);
+            return StaticResponse::createFromArray($parsedResponse);
+        };
 
-        return $response;
+        return $this->cache->get($request->__toString(), $callback);
     }
 }

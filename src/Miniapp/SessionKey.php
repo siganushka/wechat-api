@@ -45,7 +45,7 @@ class SessionKey extends AbstractRequest
     }
 
     /**
-     * @see https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/login/auth.code2Session.html
+     * @see https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {

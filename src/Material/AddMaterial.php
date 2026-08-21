@@ -35,6 +35,9 @@ class AddMaterial extends AbstractRequest
         ;
     }
 
+    /**
+     * @see https://developers.weixin.qq.com/doc/service/api/material/permanent/api_addmaterial.html
+     */
     protected function configureRequest(RequestOptions $request, array $options): void
     {
         $query = [

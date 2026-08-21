@@ -25,6 +25,7 @@ class QrcodeTest extends TestCase
             'scope' => 'snsapi_login',
             'appid' => 'foo',
             'redirect_uri' => '/bar',
+            'forcePopup' => null,
         ], $this->client->resolve(['appid' => 'foo', 'redirect_uri' => '/bar']));
 
         static::assertEquals([
@@ -32,7 +33,8 @@ class QrcodeTest extends TestCase
             'scope' => 'snsapi_login',
             'appid' => 'foo',
             'redirect_uri' => '/bar',
-        ], $this->client->resolve(['appid' => 'foo', 'redirect_uri' => '/bar', 'state' => 'baz']));
+            'forcePopup' => 'false',
+        ], $this->client->resolve(['appid' => 'foo', 'redirect_uri' => '/bar', 'state' => 'baz', 'forcePopup' => 'false']));
     }
 
     public function testGetRedirectUrl(): void

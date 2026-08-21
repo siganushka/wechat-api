@@ -36,7 +36,7 @@ class UserInfo extends AbstractRequest
     }
 
     /**
-     * @see https://developers.weixin.qq.com/doc/offiaccount/User_Management/Get_users_basic_information_UnionID.html#UinonId
+     * @see https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_userinfo.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {

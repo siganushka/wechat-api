@@ -29,6 +29,9 @@ class Publish extends AbstractRequest
         ;
     }
 
+    /**
+     * @see https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_submit.html
+     */
     protected function configureRequest(RequestOptions $request, array $options): void
     {
         $query = [

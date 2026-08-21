@@ -25,17 +25,19 @@ class UserTest extends TestCase
     {
         static::assertEquals([
             'token' => 'foo',
+            'next_openid' => null,
         ], $this->request->resolve(['token' => 'foo']));
     }
 
     public function testBuild(): void
     {
-        $requestOptions = $this->request->build(['token' => 'foo']);
+        $requestOptions = $this->request->build(['token' => 'foo', 'next_openid' => 'bar']);
         static::assertSame('GET', $requestOptions->getMethod());
         static::assertSame('https://api.weixin.qq.com/cgi-bin/user/get', $requestOptions->getUrl());
         static::assertEquals([
             'query' => [
                 'access_token' => 'foo',
+                'next_openid' => 'bar',
             ],
         ], $requestOptions->toArray());
     }

@@ -55,7 +55,7 @@ class SubscribeMessage extends AbstractRequest
     }
 
     /**
-     * @see https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/mp-message-management/subscribe-message/sendMessage.html
+     * @see https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/subscribe-message/api_sendmessage.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {

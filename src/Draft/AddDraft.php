@@ -28,6 +28,9 @@ class AddDraft extends AbstractRequest
         ;
     }
 
+    /**
+     * @see https://developers.weixin.qq.com/doc/service/api/draftbox/draftmanage/api_draft_add.html
+     */
     protected function configureRequest(RequestOptions $request, array $options): void
     {
         $query = [

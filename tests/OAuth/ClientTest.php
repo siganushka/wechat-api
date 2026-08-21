@@ -25,6 +25,7 @@ class ClientTest extends TestCase
             'scope' => 'snsapi_base',
             'appid' => 'foo',
             'redirect_uri' => '/bar',
+            'forcePopup' => null,
         ], $this->client->resolve(['appid' => 'foo', 'redirect_uri' => '/bar']));
 
         static::assertEquals([
@@ -32,7 +33,8 @@ class ClientTest extends TestCase
             'scope' => 'snsapi_userinfo',
             'appid' => 'foo',
             'redirect_uri' => '/bar',
-        ], $this->client->resolve(['appid' => 'foo', 'redirect_uri' => '/bar', 'state' => 'baz', 'scope' => 'snsapi_userinfo']));
+            'forcePopup' => 'false',
+        ], $this->client->resolve(['appid' => 'foo', 'redirect_uri' => '/bar', 'state' => 'baz', 'scope' => 'snsapi_userinfo', 'forcePopup' => 'false']));
     }
 
     public function testGetRedirectUrl(): void

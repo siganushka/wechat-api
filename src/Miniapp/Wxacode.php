@@ -79,7 +79,7 @@ class Wxacode extends AbstractRequest
     }
 
     /**
-     * @see https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/qr-code/wxacode.get.html
+     * @see https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getqrcode.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {

@@ -9,15 +9,14 @@ use Siganushka\ApiFactory\ResolverTrait;
 use Siganushka\ApiFactory\Wechat\OptionSet;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/**
- * @see https://developers.weixin.qq.com/doc/offiaccount/OA_Web_Apps/JS-SDK.html
- */
 class ConfigUtils implements ResolverInterface
 {
     use ResolverTrait;
 
     /**
      * 生成 JSSDK 配置参数.
+     *
+     * @see https://developers.weixin.qq.com/doc/service/guide/h5/jssdk.html
      *
      * @param array $options 自定义配置参数
      *

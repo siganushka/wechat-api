@@ -56,7 +56,7 @@ class TemplateMessage extends AbstractRequest
     }
 
     /**
-     * @see https://developers.weixin.qq.com/doc/offiaccount/Message_Management/Template_Message_Interface.html#5
+     * @see https://developers.weixin.qq.com/doc/service/api/notify/template/api_sendtemplatemessage.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {

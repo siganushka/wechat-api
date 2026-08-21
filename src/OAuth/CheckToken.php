@@ -32,7 +32,7 @@ class CheckToken extends AbstractRequest
     }
 
     /**
-     * @see https://developers.weixin.qq.com/doc/offiaccount/OA_Web_Apps/Wechat_webpage_authorization.html#4
+     * @see https://developers.weixin.qq.com/doc/service/guide/h5/auth.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {

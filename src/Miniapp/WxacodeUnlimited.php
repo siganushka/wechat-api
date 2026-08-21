@@ -35,7 +35,7 @@ class WxacodeUnlimited extends Wxacode
     }
 
     /**
-     * @see https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/qr-code/wxacode.getUnlimited.html
+     * @see https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getunlimitedqrcode.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {

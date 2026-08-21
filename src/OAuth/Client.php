@@ -13,7 +13,7 @@ use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * @see https://developers.weixin.qq.com/doc/offiaccount/OA_Web_Apps/Wechat_webpage_authorization.html
+ * @see https://developers.weixin.qq.com/doc/service/guide/h5/auth.html
  */
 class Client implements ResolverInterface
 {
@@ -28,16 +28,14 @@ class Client implements ResolverInterface
     public function getRedirectUrl(array $options = []): string
     {
         $resolved = $this->resolve($options);
-        $query = [
+        $query = array_filter([
             'appid' => $resolved['appid'],
             'redirect_uri' => $resolved['redirect_uri'],
+            'state' => $resolved['state'],
             'scope' => $resolved['scope'],
             'response_type' => 'code',
-        ];
-
-        if ($resolved['state']) {
-            $query['state'] = $resolved['state'];
-        }
+            'forcePopup' => $resolved['forcePopup'],
+        ], static fn ($value) => null !== $value);
 
         ksort($query);
 
@@ -100,6 +98,12 @@ class Client implements ResolverInterface
             ->define('scope')
             ->default('snsapi_base')
             ->allowedValues('snsapi_base', 'snsapi_userinfo')
+        ;
+
+        $resolver
+            ->define('forcePopup')
+            ->default(null)
+            ->allowedValues(null, 'true', 'false')
         ;
     }
 

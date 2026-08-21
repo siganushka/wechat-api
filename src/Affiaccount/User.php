@@ -21,16 +21,23 @@ class User extends AbstractRequest
     protected function configureOptions(OptionsResolver $resolver): void
     {
         OptionSet::token($resolver);
+
+        $resolver
+            ->define('next_openid')
+            ->default(null)
+            ->allowedTypes('null', 'string')
+        ;
     }
 
     /**
-     * @see https://developers.weixin.qq.com/doc/offiaccount/User_Management/Getting_a_User_List.html
+     * @see https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getfans.html
      */
     protected function configureRequest(RequestOptions $request, array $options): void
     {
-        $query = [
+        $query = array_filter([
             'access_token' => $options['token'],
-        ];
+            'next_openid' => $options['next_openid'],
+        ], static fn ($value) => null !== $value);
 
         $request
             ->setUrl('https://api.weixin.qq.com/cgi-bin/user/get')

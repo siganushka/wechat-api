@@ -14,7 +14,7 @@ return [
     // 公众号
     'mp' => [
         'appid' => 'your_appid',
-        'secret' => 'your_secret'
+        'secret' => 'your_secret',
     ],
     // 开放平台
     'open' => [

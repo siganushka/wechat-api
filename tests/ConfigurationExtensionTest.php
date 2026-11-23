@@ -45,6 +45,17 @@ class ConfigurationExtensionTest extends TestCase
         ]));
     }
 
+    public function testConfigureOptionsWithPartialDefinedKeys(): void
+    {
+        $resolver = new OptionsResolver();
+        $resolver->setDefined(['appid']);
+        $this->extension->configureOptions($resolver);
+
+        static::assertEquals([
+            'appid' => 'test_appid',
+        ], $resolver->resolve());
+    }
+
     public function testGetExtendedClasses(): void
     {
         static::assertEquals([

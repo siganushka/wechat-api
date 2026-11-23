@@ -55,6 +55,26 @@ class ConfigUtilsTest extends TestCase
         ]));
     }
 
+    public function testResolveWithServerVariables(): void
+    {
+        $server = $_SERVER;
+
+        $_SERVER['HTTPS'] = 'on';
+        $_SERVER['HTTP_HOST'] = 'example.com';
+        $_SERVER['REQUEST_URI'] = '/foo';
+
+        try {
+            $resolved = $this->configUtils->resolve([
+                'appid' => 'test_appid',
+                'ticket' => 'test_ticket',
+            ]);
+
+            static::assertSame('https://example.com/foo', $resolved['url']);
+        } finally {
+            $_SERVER = $server;
+        }
+    }
+
     public function testGenerate(): void
     {
         $configs = $this->configUtils->generate(['appid' => 'foo', 'ticket' => 'bar']);

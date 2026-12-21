@@ -16,8 +16,8 @@ $ composer require siganushka/wechat-api
 
 | 文件                                | 功能                               |
 | ----------------------------------- | ---------------------------------- |
-| example/affiaccount_user.php        | 微信公众号获取用户列表             |
-| example/affiaccount_userinfo.php    | 微信公众号获取用户基本信息         |
+| example/offiaccount_user.php        | 微信公众号获取用户列表             |
+| example/offiaccount_userinfo.php    | 微信公众号获取用户基本信息         |
 | example/core_callback_ip.php        | 获取微信 callback IP 地址          |
 | example/core_server_ip.php          | 获取微信服务器 IP 地址             |
 | example/core_ticket.php             | 获取微信临时票据，用于微信 JS API  |

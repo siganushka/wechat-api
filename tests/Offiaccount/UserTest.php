@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Siganushka\ApiFactory\Wechat\Tests\Affiaccount;
+namespace Siganushka\ApiFactory\Wechat\Tests\Offiaccount;
 
 use PHPUnit\Framework\TestCase;
 use Siganushka\ApiFactory\Exception\ParseResponseException;
-use Siganushka\ApiFactory\Wechat\Affiaccount\User;
+use Siganushka\ApiFactory\Wechat\Offiaccount\User;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;

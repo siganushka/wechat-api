@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Siganushka\ApiFactory\Wechat\Affiaccount;
+namespace Siganushka\ApiFactory\Wechat\Offiaccount;
 
 use Siganushka\ApiFactory\AbstractRequest;
 use Siganushka\ApiFactory\RequestOptions;

@@ -13,7 +13,7 @@
     ],
     "require": {
         "php": ">=8.2",
-        "siganushka/api-factory": "^1.3",
+        "siganushka/api-factory": "^1.4@dev",
         "symfony/cache": "^7.4|^8.0"
     },
     "autoload": {

@@ -73,6 +73,6 @@ class SessionKey extends AbstractRequest
             return StaticResponse::createFromArray($parsedResponse);
         };
 
-        return $this->cache->get($request->__toString(), $callback);
+        return $this->cache->get((string) $request, $callback);
     }
 }
